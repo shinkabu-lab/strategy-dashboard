@@ -28,6 +28,14 @@ jobs:
           path: sources/elite
           sparse-checkout: reports
 
+      - name: Fetch storm ledger
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ secrets.STORM_REPO }}   # owner/name（ログで伏せ字になるよう Secret に登録）
+          token: ${{ secrets.GH_READ_TOKEN }}
+          path: sources/storm
+          sparse-checkout: ledger
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

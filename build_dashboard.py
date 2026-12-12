@@ -138,7 +138,29 @@ def trade_row(t: dict, w: float, closed: bool) -> dict:
     }
 
 
-ADAPTERS = {"elite_reports": elite_series}
+# ---------------------------------------------------------------- 共通形式（ledger/equity.csv・trades.csv）
+def ledger_series(src: Path, start: str) -> dict:
+    """戦略リポジトリが書き出した共通形式の記録を読む（嵐待ち・株探テーマなど）。
+
+    equity.csv は戦略側の設定日=100 で計算済み。ダッシュボードの設定日が後ろなら、その日=100 に掛け直す。
+    """
+    import csv
+
+    with open(src / "ledger" / "equity.csv", encoding="utf-8") as f:
+        rows = [r for r in csv.DictReader(f) if r["date"] >= start]
+    base = float(rows[0]["value"]) / 100 if rows else 1.0
+    curve = [{"date": r["date"], "value": round(float(r["value"]) / base, 3)} for r in rows]
+    with open(src / "ledger" / "trades.csv", encoding="utf-8") as f:
+        all_t = [r for r in csv.DictReader(f) if r["entry_date"] >= start]
+    for t in all_t:
+        t["pl_pct"] = float(t["pl_pct"])
+        t["contrib_pct"] = float(t["contrib_pct"])
+    return {"curve": curve,
+            "trades": [t for t in all_t if t["exit_date"]],
+            "open": [t for t in all_t if not t["exit_date"]]}
+
+
+ADAPTERS = {"elite_reports": elite_series, "ledger": ledger_series}
 
 
 # ---------------------------------------------------------------- TOPIX
@@ -208,7 +230,13 @@ def main() -> None:
             out.append({**{k: s.get(k) for k in ("id", "name", "description", "start_date", "notion_title")},
                         "status": "pending"})
             continue
-        series = adapter(src, s["start_date"])
+        try:
+            series = adapter(src, s["start_date"])
+        except Exception as e:  # 1戦略が読めなくても、他の戦略は更新する
+            print(f"[warn] {s['id']} の記録を読めず: {e}", file=sys.stderr)
+            out.append({**{k: s.get(k) for k in ("id", "name", "description", "start_date", "notion_title")},
+                        "status": "pending"})
+            continue
         tpx = topix_on(closes, s["start_date"], [p["date"] for p in series["curve"]])
         out.append(summarize(s, series, tpx))
 
