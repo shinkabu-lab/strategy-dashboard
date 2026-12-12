@@ -147,8 +147,12 @@ def ledger_series(src: Path, start: str) -> dict:
     import csv
 
     with open(src / "ledger" / "equity.csv", encoding="utf-8") as f:
-        rows = [r for r in csv.DictReader(f) if r["date"] >= start]
-    base = float(rows[0]["value"]) / 100 if rows else 1.0
+        all_rows = list(csv.DictReader(f))
+    rows = [r for r in all_rows if r["date"] >= start]
+    before = [r for r in all_rows if r["date"] < start]
+    # 基準 = 設定日の直前の営業日の値（TOPIX と同じ）。それがなければ設定日以降の最初の値
+    base_row = before[-1] if before else (rows[0] if rows else None)
+    base = float(base_row["value"]) / 100 if base_row else 1.0
     curve = [{"date": r["date"], "value": round(float(r["value"]) / base, 3)} for r in rows]
     with open(src / "ledger" / "trades.csv", encoding="utf-8") as f:
         all_t = [r for r in csv.DictReader(f) if r["entry_date"] >= start]

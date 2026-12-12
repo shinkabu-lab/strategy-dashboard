@@ -39,7 +39,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install "jquants-api-client==2.3.0" pandas
+      - run: pip install "jquants-api-client==2.3.0" pandas requests
+
+      - name: Theme-B forward test (from the decision CSV shared on Drive)
+        continue-on-error: true      # 失敗しても他の戦略は更新する
+        env:
+          JQUANTS_API_KEY: ${{ secrets.JQUANTS_API_KEY }}
+          THEMEB_CSV_URL: ${{ secrets.THEMEB_CSV_URL }}
+        run: python themeb_eval.py "$THEMEB_CSV_URL" sources/themeB
 
       - name: Build dashboard
         env:

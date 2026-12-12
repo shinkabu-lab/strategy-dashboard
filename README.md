@@ -14,3 +14,4 @@ Notion「株」DB の戦略を、設定日から毎日フォワードテスト�
 | `NOTION_TOKEN` | Notion インテグレーションのトークン（「株」DBだけに接続） |
 | `ELITE_REPO` | 5エンジンの戦略リポジトリ（owner/name）。ログで伏せ字にするため Secret |
 | `STORM_REPO` | 嵐待ち3段ロケットの戦略リポジトリ（owner/name） |
+| `THEMEB_CSV_URL` | 株探テーマ新案Bの判定CSV（daily_leverage_history.csv）のGoogle Drive共有リンク |

@@ -64,7 +64,7 @@ td.num, th.num { text-align: right; }
   <div id="details"></div>
   <p class="note">
     ・各戦略のルールを毎日自動で動かした<b>仮想売買（フォワードテスト）</b>の結果です。設定日=100%。<br>
-    ・資金配分は戦略ルールどおり（1枠＝口座×レバレッジ÷枠数）。約定は寄り値・終値の理論値で、手数料・スリッページは含みません。<br>
+    ・資金配分は戦略ルールどおり（各カードの注記を参照）。約定は寄り値・終値の理論値で、手数料・スリッページは含みません。<br>
     ・TOPIXは設定日前営業日の終値=100として比較。表示は%のみです。投資助言ではありません。
   </p>
 </div></div>
@@ -85,7 +85,7 @@ for (const s of DATA.strategies) {
       <div class="pending">準備中（記録の取得を設定中）</div>`;
   } else {
     c.innerHTML = `<h2>${esc(s.name)}</h2>
-      <p class="desc">設定日 ${esc(s.start_date)} ／ ${esc(s.as_of)} 時点</p>
+      <p class="desc">設定日 ${esc(s.start_date)} ／ ${esc(s.as_of)} 時点${s.rule_note ? `<br>${esc(s.rule_note)}` : ""}</p>
       <div class="hero ${cls(s.return_pct)}">${pct(s.return_pct, 2)}<small>設定日から</small></div>
       <div class="kpis">
         <div class="kpi"><div class="k">TOPIX比</div><div class="v ${cls(s.excess_pct)}">${pct(s.excess_pct)}</div></div>
