@@ -12,8 +12,4 @@ Notion「株」DB の戦略を、設定日から毎日フォワードテスト�
 | `GH_READ_TOKEN` | 戦略リポジトリを読むだけの Fine-grained トークン（Contents: Read-only） |
 | `JQUANTS_API_KEY` | TOPIX 取得用 |
 | `NOTION_TOKEN` | Notion インテグレーションのトークン（「株」DBだけに接続） |
-
-## Variables
-| 名前 | 内容 |
-|---|---|
-| `ELITE_REPO` | 5エンジンの戦略リポジトリ（owner/name） |
+| `ELITE_REPO` | 5エンジンの戦略リポジトリ（owner/name）。ログで伏せ字にするため Secret |

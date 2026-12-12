@@ -23,7 +23,7 @@ jobs:
       - name: Fetch 5-engine reports
         uses: actions/checkout@v4
         with:
-          repository: ${{ vars.ELITE_REPO }}   # owner/name を Variables に登録
+          repository: ${{ secrets.ELITE_REPO }}   # owner/name（ログで伏せ字になるよう Secret に登録）
           token: ${{ secrets.GH_READ_TOKEN }}
           path: sources/elite
           sparse-checkout: reports
@@ -31,7 +31,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install jquantsapi pandas
+      - run: pip install "jquants-api-client==2.3.0" pandas
 
       - name: Build dashboard
         env:
