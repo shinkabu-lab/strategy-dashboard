@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>戦略リターン・ダッシュボード</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --page: #f6f6f4; --surface-1: #ffffff; --border: #e3e3e0;
+  --text-primary: #191919; --text-secondary: #666666; --grid: #ececea;
+  --series-1: #257de0; --bench: #9a9a96;
+  --good: #0a7d24; --bad: #c4302b;
+}
+@media (prefers-color-scheme: dark) {
+  .viz-root {
+    color-scheme: dark;
+    --page: #111111; --surface-1: #191919; --border: #2e2e2e;
+    --text-primary: #efefef; --text-secondary: #9c9c9c; --grid: #262626;
+    --series-1: #338ced; --bench: #77777a;
+    --good: #3cc45a; --bad: #f0706d;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.viz-root { background: var(--page); color: var(--text-primary); min-height: 100vh;
+  font: 14px/1.6 -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  padding: 24px 16px 48px; }
+.wrap { max-width: 1040px; margin: 0 auto; }
+h1 { font-size: 22px; margin: 0 0 4px; }
+.sub { color: var(--text-secondary); font-size: 13px; margin: 0 0 24px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin-bottom: 28px; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+.card h2 { font-size: 15px; margin: 0 0 2px; }
+.card .desc { color: var(--text-secondary); font-size: 12px; margin: 0 0 12px; }
+.hero { font-size: 34px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.5px; }
+.hero small { font-size: 13px; font-weight: 400; color: var(--text-secondary); margin-left: 6px; }
+.up { color: var(--good); } .down { color: var(--bad); }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+.kpi .k { color: var(--text-secondary); font-size: 11px; } .kpi .v { font-weight: 600; font-variant-numeric: tabular-nums; }
+.pending { color: var(--text-secondary); padding: 18px 0 6px; }
+section.detail { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+section.detail h3 { font-size: 16px; margin: 0 0 4px; }
+.legend { display: flex; gap: 16px; font-size: 12px; color: var(--text-secondary); margin: 6px 0 4px; }
+.legend i { display: inline-block; width: 14px; height: 2px; vertical-align: middle; margin-right: 6px; border-radius: 1px; }
+.chart { position: relative; }
+.chart svg { display: block; width: 100%; height: 260px; overflow: visible; }
+.tip { position: absolute; pointer-events: none; background: var(--surface-1); border: 1px solid var(--border);
+  border-radius: 8px; padding: 6px 10px; font-size: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.12); display: none; white-space: nowrap; }
+details { margin-top: 12px; } summary { cursor: pointer; color: var(--text-secondary); font-size: 13px; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; margin-top: 8px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+th { color: var(--text-secondary); font-weight: 500; }
+td.num, th.num { text-align: right; }
+.note { color: var(--text-secondary); font-size: 12px; margin-top: 24px; }
+</style>
+</head>
+<body>
+<div class="viz-root"><div class="wrap">
+  <h1>戦略リターン・ダッシュボード</h1>
+  <p class="sub" id="sub"></p>
+  <div class="grid" id="cards"></div>
+  <div id="details"></div>
+  <p class="note">
+    ・各戦略のルールを毎日自動で動かした<b>仮想売買（フォワードテスト）</b>の結果です。設定日=100%。<br>
+    ・資金配分は戦略ルールどおり（1枠＝口座×レバレッジ÷枠数）。約定は寄り値・終値の理論値で、手数料・スリッページは含みません。<br>
+    ・TOPIXは設定日前営業日の終値=100として比較。表示は%のみです。投資助言ではありません。
+  </p>
+</div></div>
+<script>
+const DATA = /*__DATA__*/null;
+const $ = (s, el = document) => el.querySelector(s);
+const pct = (v, d = 1) => v == null ? "—" : (v > 0 ? "+" : "") + v.toFixed(d) + "%";
+const cls = v => v == null ? "" : v > 0 ? "up" : v < 0 ? "down" : "";
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+$("#sub").textContent = `最終更新 ${DATA.generated_jst}（平日夕方に自動更新）`;
+
+for (const s of DATA.strategies) {
+  const c = document.createElement("div");
+  c.className = "card";
+  if (s.status !== "active") {
+    c.innerHTML = `<h2>${esc(s.name)}</h2><p class="desc">${esc(s.description)}</p>
+      <div class="pending">準備中（記録の取得を設定中）</div>`;
+  } else {
+    c.innerHTML = `<h2>${esc(s.name)}</h2>
+      <p class="desc">設定日 ${esc(s.start_date)} ／ ${esc(s.as_of)} 時点</p>
+      <div class="hero ${cls(s.return_pct)}">${pct(s.return_pct, 2)}<small>設定日から</small></div>
+      <div class="kpis">
+        <div class="kpi"><div class="k">TOPIX比</div><div class="v ${cls(s.excess_pct)}">${pct(s.excess_pct)}</div></div>
+        <div class="kpi"><div class="k">決済数</div><div class="v">${s.n_trades}件</div></div>
+        <div class="kpi"><div class="k">勝率</div><div class="v">${s.win_rate == null ? "—" : s.win_rate + "%"}</div></div>
+        <div class="kpi"><div class="k">保有中</div><div class="v">${s.n_open}件</div></div>
+      </div>`;
+  }
+  $("#cards").appendChild(c);
+  if (s.status === "active") renderDetail(s);
+}
+
+function renderDetail(s) {
+  const sec = document.createElement("section");
+  sec.className = "detail";
+  sec.innerHTML = `<h3>${esc(s.name)}：資産推移（設定日=100）</h3>
+    <div class="legend"><span><i style="background:var(--series-1)"></i>戦略</span><span><i style="background:var(--bench)"></i>TOPIX</span></div>
+    <div class="chart"><div class="tip"></div></div>
+    ${tradeTable("保有中", s.open, false)}
+    ${tradeTable(`決済済みの売買（${s.trades.length}件）`, s.trades, true)}
+    ${curveTable(s)}`;
+  $("#details").appendChild(sec);
+  drawChart($(".chart", sec), s);
+}
+
+function tradeTable(title, rows, closed) {
+  if (!rows.length) return "";
+  const body = rows.map(t => `<tr><td>${esc(t.code)} ${esc(t.name)}</td><td>${esc(t.side)}</td><td>${esc(t.engine)}</td>
+    <td>${esc(t.entry_date)}</td>${closed ? `<td>${esc(t.exit_date)}</td>` : ""}
+    <td class="num ${cls(t.pl_pct)}">${pct(t.pl_pct, 2)}</td><td class="num">${pct(t.contrib_pct, 2)}</td><td>${esc(t.reason)}</td></tr>`).join("");
+  return `<details ${closed ? "" : "open"}><summary>${title}</summary><table>
+    <tr><th>銘柄</th><th>売買</th><th>エンジン</th><th>建玉日</th>${closed ? "<th>決済日</th>" : ""}
+    <th class="num">損益</th><th class="num">口座への寄与</th><th>理由</th></tr>${body}</table></details>`;
+}
+
+function curveTable(s) {
+  const tp = Object.fromEntries(s.topix.map(p => [p.date, p.value]));
+  const body = s.curve.map(p => `<tr><td>${p.date}</td><td class="num">${p.value.toFixed(2)}</td><td class="num">${tp[p.date] == null ? "—" : tp[p.date].toFixed(2)}</td></tr>`).join("");
+  return `<details><summary>表で見る（日次）</summary><table><tr><th>日付</th><th class="num">戦略</th><th class="num">TOPIX</th></tr>${body}</table></details>`;
+}
+
+function drawChart(box, s) {
+  const W = box.clientWidth || 900, H = 260, m = { t: 12, r: 64, b: 26, l: 44 };
+  const dates = s.curve.map(p => p.date);
+  const tp = Object.fromEntries(s.topix.map(p => [p.date, p.value]));
+  const vals = [...s.curve.map(p => p.value), ...s.topix.map(p => p.value), 100];
+  let lo = Math.min(...vals), hi = Math.max(...vals);
+  const pad = Math.max((hi - lo) * 0.12, 1); lo -= pad; hi += pad;
+  const x = i => m.l + (dates.length < 2 ? (W - m.l - m.r) / 2 : i * (W - m.l - m.r) / (dates.length - 1));
+  const y = v => m.t + (hi - v) * (H - m.t - m.b) / (hi - lo);
+  const ticks = niceTicks(lo, hi, 4);
+  const path = arr => arr.map((v, i) => v == null ? null : `${x(i)},${y(v)}`).filter(Boolean).join(" L");
+  const sv = s.curve.map(p => p.value), tv = dates.map(d => tp[d] ?? null);
+  const lastT = [...tv].reverse().find(v => v != null);
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(s.name)} 資産推移">`;
+  for (const t of ticks) svg += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)" stroke-width="${t === 100 ? 1.5 : 1}"/>
+    <text x="${m.l - 8}" y="${y(t) + 4}" text-anchor="end" font-size="11" fill="var(--text-secondary)">${t}</text>`;
+  const step = Math.max(1, Math.ceil(dates.length / 6));
+  dates.forEach((d, i) => { if (i % step === 0 || i === dates.length - 1)
+    svg += `<text x="${x(i)}" y="${H - 6}" text-anchor="middle" font-size="11" fill="var(--text-secondary)">${d.slice(5).replace("-", "/")}</text>`; });
+  if (tv.some(v => v != null)) svg += `<path d="M${path(tv)}" fill="none" stroke="var(--bench)" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 4"/>`;
+  svg += `<path d="M${path(sv)}" fill="none" stroke="var(--series-1)" stroke-width="2" stroke-linejoin="round"/>`;
+  const li = dates.length - 1;
+  svg += `<circle cx="${x(li)}" cy="${y(sv[li])}" r="4" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="2"/>
+    <text x="${x(li) + 8}" y="${y(sv[li]) + 4}" font-size="11.5" font-weight="600" fill="var(--text-primary)">戦略 ${sv[li].toFixed(1)}</text>`;
+  if (lastT != null) svg += `<text x="${x(li) + 8}" y="${y(lastT) + (Math.abs(y(lastT) - y(sv[li])) < 14 ? 18 : 4)}" font-size="11.5" fill="var(--text-secondary)">TOPIX ${lastT.toFixed(1)}</text>`;
+  svg += `<line class="xh" y1="${m.t}" y2="${H - m.b}" stroke="var(--text-secondary)" stroke-width="1" visibility="hidden"/>
+    <rect x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="transparent"/></svg>`;
+  box.insertAdjacentHTML("beforeend", svg);
+  const svgEl = $("svg", box), tip = $(".tip", box), xh = $(".xh", box);
+  svgEl.addEventListener("mousemove", e => {
+    const r = svgEl.getBoundingClientRect(), px = (e.clientX - r.left) * W / r.width;
+    const i = Math.max(0, Math.min(li, Math.round((px - m.l) / ((W - m.l - m.r) / Math.max(li, 1)))));
+    xh.setAttribute("x1", x(i)); xh.setAttribute("x2", x(i)); xh.setAttribute("visibility", "visible");
+    tip.innerHTML = `<b>${dates[i]}</b><br>戦略 ${sv[i].toFixed(2)}（${pct(sv[i] - 100, 2)}）<br>TOPIX ${tv[i] == null ? "—" : tv[i].toFixed(2) + "（" + pct(tv[i] - 100, 2) + "）"}`;
+    tip.style.display = "block";
+    const left = x(i) * r.width / W;
+    tip.style.left = Math.min(left + 12, r.width - tip.offsetWidth) + "px"; tip.style.top = "8px";
+  });
+  svgEl.addEventListener("mouseleave", () => { tip.style.display = "none"; xh.setAttribute("visibility", "hidden"); });
+}
+
+function niceTicks(lo, hi, n) {
+  const raw = (hi - lo) / n, mag = 10 ** Math.floor(Math.log10(raw));
+  const st = [1, 2, 2.5, 5, 10].map(k => k * mag).find(k => k >= raw);
+  const out = []; for (let v = Math.ceil(lo / st) * st; v <= hi; v += st) out.push(+v.toFixed(6));
+  return out;
+}
+</script>
+</body>
+</html>

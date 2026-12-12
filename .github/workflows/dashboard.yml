@@ -1,0 +1,50 @@
+name: Strategy dashboard
+
+on:
+  schedule:
+    - cron: "30 9 * * 1-5"   # 18:30 JST（5エンジンの17:00実行のあと）
+    - cron: "0 22 * * 1-5"   # 翌07:00 JST（保険）
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dashboard
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # 戦略リポジトリ（非公開）は読み取り専用トークンで sources/ に取得するだけ
+      - name: Fetch 5-engine reports
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.ELITE_REPO }}   # owner/name を Variables に登録
+          token: ${{ secrets.GH_READ_TOKEN }}
+          path: sources/elite
+          sparse-checkout: reports
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install jquantsapi pandas
+
+      - name: Build dashboard
+        env:
+          JQUANTS_API_KEY: ${{ secrets.JQUANTS_API_KEY }}
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+        run: python build_dashboard.py
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/
+          if git diff --cached --quiet; then echo "no change"; else
+            git commit -m "Update dashboard $(TZ=Asia/Tokyo date +'%Y-%m-%d %H:%M')"
+            git push
+          fi

@@ -1,0 +1,8 @@
+[
+ {"id": "elite", "name": "大型主力5エンジン L/S", "adapter": "elite_reports", "start_date": "2026-11-26",
+  "description": "東証プライム×17業種ローテーション。E2〜E5の仮想売買（500万円・ギア制）"},
+ {"id": "storm", "name": "嵐待ち3段ロケット", "adapter": "storm_ledger", "start_date": "2026-11-26",
+  "description": "500万→5,000万 最終マスター戦略の日次スクリーナー"},
+ {"id": "themeB", "name": "株探テーマ新案B", "adapter": "themeb_ledger", "start_date": "2026-12-06",
+  "description": "株探主要20テーマ ローテーション＋4段階レバレッジ"}
+]

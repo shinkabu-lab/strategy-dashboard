@@ -1,0 +1,19 @@
+# 戦略リターン・ダッシュボード
+
+Notion「株」DB の戦略を、設定日から毎日フォワードテストした結果（%のみ）を GitHub Pages に表示します。
+
+- 実行: 平日 18:30 JST（`.github/workflows/dashboard.yml`）
+- 本体: `build_dashboard.py` → `docs/index.html`, `docs/data.json`
+- 戦略一覧: `strategies.json`（Notion の「ダッシュボードID」「日付」があればそちらを優先）
+
+## Secrets
+| 名前 | 内容 |
+|---|---|
+| `GH_READ_TOKEN` | 戦略リポジトリを読むだけの Fine-grained トークン（Contents: Read-only） |
+| `JQUANTS_API_KEY` | TOPIX 取得用 |
+| `NOTION_TOKEN` | Notion インテグレーションのトークン（「株」DBだけに接続） |
+
+## Variables
+| 名前 | 内容 |
+|---|---|
+| `ELITE_REPO` | 5エンジンの戦略リポジトリ（owner/name） |
