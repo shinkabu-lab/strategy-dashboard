@@ -1,5 +1,5 @@
 {
- "generated_jst": "2026-12-15 15:53",
+ "generated_jst": "2026-12-16 00:58",
  "strategies": [
   {
    "id": "elite",
@@ -173,14 +173,14 @@
    "notion_title": "嵐待ち3段ロケット — 再検証済みの最終戦略（2026-11-27）",
    "rule_note": "1段目：口座×3.2倍で1銘柄集中。E1の朝気配は始値で代用",
    "status": "active",
-   "as_of": "2026-12-14",
+   "as_of": "2026-12-15",
    "return_pct": -14.11,
-   "topix_pct": 1.85,
-   "excess_pct": -15.96,
-   "n_trades": 2,
-   "win_rate": 0.0,
-   "avg_trade_pct": -2.96,
-   "n_open": 1,
+   "topix_pct": 1.06,
+   "excess_pct": -15.17,
+   "n_trades": 3,
+   "win_rate": 33.3,
+   "avg_trade_pct": -1.42,
+   "n_open": 0,
    "curve": [
     {
      "date": "2026-11-26",
@@ -232,6 +232,10 @@
     },
     {
      "date": "2026-12-14",
+     "value": 85.893
+    },
+    {
+     "date": "2026-12-15",
      "value": 85.893
     }
    ],
@@ -287,9 +291,24 @@
     {
      "date": "2026-12-14",
      "value": 101.846
+    },
+    {
+     "date": "2026-12-15",
+     "value": 101.058
     }
    ],
    "trades": [
+    {
+     "code": "4587",
+     "name": "ペプチドリーム",
+     "side": "買い",
+     "engine": "E3",
+     "entry_date": "2026-12-10",
+     "exit_date": "2026-12-15",
+     "pl_pct": 1.67,
+     "contrib_pct": 5.35,
+     "reason": "利確(終値>MA5)"
+    },
     {
      "code": "6753",
      "name": "シャープ",
@@ -313,19 +332,7 @@
      "reason": "損切り(-5%)"
     }
    ],
-   "open": [
-    {
-     "code": "4587",
-     "name": "ペプチドリーム",
-     "side": "買い",
-     "engine": "E3",
-     "entry_date": "2026-12-10",
-     "exit_date": "",
-     "pl_pct": 1.67,
-     "contrib_pct": 5.35,
-     "reason": "保有中"
-    }
-   ]
+   "open": []
   },
   {
    "id": "themeB",
@@ -336,9 +343,9 @@
    "rule_note": "担保のS&P500（円建て）100%＋信用で日本株（0〜2倍）。信用金利 年2.8%を控除。判定は別PCの毎日の結果を使用",
    "status": "active",
    "as_of": "2026-12-15",
-   "return_pct": -3.63,
-   "topix_pct": -2.58,
-   "excess_pct": -1.05,
+   "return_pct": -4.11,
+   "topix_pct": -3.33,
+   "excess_pct": -0.78,
    "n_trades": 0,
    "win_rate": null,
    "avg_trade_pct": null,
@@ -366,11 +373,11 @@
     },
     {
      "date": "2026-12-14",
-     "value": 96.369
+     "value": 96.408
     },
     {
      "date": "2026-12-15",
-     "value": 96.369
+     "value": 95.888
     }
    ],
    "topix": [
@@ -397,6 +404,10 @@
     {
      "date": "2026-12-14",
      "value": 97.421
+    },
+    {
+     "date": "2026-12-15",
+     "value": 96.667
     }
    ],
    "trades": [],
