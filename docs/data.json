@@ -1,5 +1,5 @@
 {
- "generated_jst": "2026-12-12 14:12",
+ "generated_jst": "2026-12-15 15:53",
  "strategies": [
   {
    "id": "elite",
@@ -9,10 +9,10 @@
    "notion_title": "半年で500万円→5,000万円（10倍）最終マスター戦略設計書（全13ラウンド検証）",
    "rule_note": "1枠＝口座×レバレッジ÷枠数（ギア2：3.1倍÷2枠）",
    "status": "active",
-   "as_of": "2026-12-11",
+   "as_of": "2026-12-14",
    "return_pct": -7.68,
-   "topix_pct": 0.88,
-   "excess_pct": -8.56,
+   "topix_pct": 1.85,
+   "excess_pct": -9.53,
    "n_trades": 4,
    "win_rate": 25.0,
    "avg_trade_pct": -1.23,
@@ -61,6 +61,10 @@
     {
      "date": "2026-12-11",
      "value": 92.322
+    },
+    {
+     "date": "2026-12-14",
+     "value": 92.322
     }
    ],
    "topix": [
@@ -107,6 +111,10 @@
     {
      "date": "2026-12-11",
      "value": 100.882
+    },
+    {
+     "date": "2026-12-14",
+     "value": 101.846
     }
    ],
    "trades": [
@@ -165,10 +173,10 @@
    "notion_title": "嵐待ち3段ロケット — 再検証済みの最終戦略（2026-11-27）",
    "rule_note": "1段目：口座×3.2倍で1銘柄集中。E1の朝気配は始値で代用",
    "status": "active",
-   "as_of": "2026-12-11",
-   "return_pct": -22.51,
-   "topix_pct": 0.88,
-   "excess_pct": -23.39,
+   "as_of": "2026-12-14",
+   "return_pct": -14.11,
+   "topix_pct": 1.85,
+   "excess_pct": -15.96,
    "n_trades": 2,
    "win_rate": 0.0,
    "avg_trade_pct": -2.96,
@@ -221,6 +229,10 @@
     {
      "date": "2026-12-11",
      "value": 77.486
+    },
+    {
+     "date": "2026-12-14",
+     "value": 85.893
     }
    ],
    "topix": [
@@ -271,6 +283,10 @@
     {
      "date": "2026-12-11",
      "value": 100.882
+    },
+    {
+     "date": "2026-12-14",
+     "value": 101.846
     }
    ],
    "trades": [
@@ -305,8 +321,8 @@
      "engine": "E3",
      "entry_date": "2026-12-10",
      "exit_date": "",
-     "pl_pct": -1.55,
-     "contrib_pct": -4.96,
+     "pl_pct": 1.67,
+     "contrib_pct": 5.35,
      "reason": "保有中"
     }
    ]
@@ -319,10 +335,10 @@
    "notion_title": "株探 主要20テーマ ローテーション10年バックテスト＆4段階レバレッジ運用モデル（新案B）レビュー資料",
    "rule_note": "担保のS&P500（円建て）100%＋信用で日本株（0〜2倍）。信用金利 年2.8%を控除。判定は別PCの毎日の結果を使用",
    "status": "active",
-   "as_of": "2026-12-11",
-   "return_pct": -2.75,
-   "topix_pct": -3.5,
-   "excess_pct": 0.75,
+   "as_of": "2026-12-15",
+   "return_pct": -3.63,
+   "topix_pct": -2.58,
+   "excess_pct": -1.05,
    "n_trades": 0,
    "win_rate": null,
    "avg_trade_pct": null,
@@ -347,6 +363,14 @@
     {
      "date": "2026-12-11",
      "value": 97.246
+    },
+    {
+     "date": "2026-12-14",
+     "value": 96.369
+    },
+    {
+     "date": "2026-12-15",
+     "value": 96.369
     }
    ],
    "topix": [
@@ -369,6 +393,10 @@
     {
      "date": "2026-12-11",
      "value": 96.499
+    },
+    {
+     "date": "2026-12-14",
+     "value": 97.421
     }
    ],
    "trades": [],
