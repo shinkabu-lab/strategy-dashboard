@@ -1,5 +1,5 @@
 {
- "generated_jst": "2026-12-16 18:44",
+ "generated_jst": "2026-12-17 04:32",
  "strategies": [
   {
    "id": "elite",
@@ -9,14 +9,14 @@
    "notion_title": "半年で500万円→5,000万円（10倍）最終マスター戦略設計書（全13ラウンド検証）",
    "rule_note": "1枠＝口座×レバレッジ÷枠数（ギア2：3.1倍÷2枠）",
    "status": "active",
-   "as_of": "2026-12-15",
-   "return_pct": -4.04,
-   "topix_pct": 1.06,
-   "excess_pct": -5.1,
+   "as_of": "2026-12-16",
+   "return_pct": -7.03,
+   "topix_pct": 0.06,
+   "excess_pct": -7.09,
    "n_trades": 4,
    "win_rate": 25.0,
    "avg_trade_pct": -1.23,
-   "n_open": 1,
+   "n_open": 2,
    "curve": [
     {
      "date": "2026-11-26",
@@ -69,6 +69,10 @@
     {
      "date": "2026-12-15",
      "value": 95.957
+    },
+    {
+     "date": "2026-12-16",
+     "value": 92.966
     }
    ],
    "topix": [
@@ -123,6 +127,10 @@
     {
      "date": "2026-12-15",
      "value": 101.058
+    },
+    {
+     "date": "2026-12-16",
+     "value": 100.057
     }
    ],
    "trades": [
@@ -179,8 +187,19 @@
      "engine": "E5",
      "entry_date": "2026-12-15",
      "exit_date": "",
-     "pl_pct": 2.54,
-     "contrib_pct": 3.94,
+     "pl_pct": 2.23,
+     "contrib_pct": 3.46,
+     "reason": "保有中"
+    },
+    {
+     "code": "9501",
+     "name": "東京電力ホールディングス",
+     "side": "空売り",
+     "engine": "E5",
+     "entry_date": "2026-12-16",
+     "exit_date": "",
+     "pl_pct": -1.78,
+     "contrib_pct": -2.76,
      "reason": "保有中"
     }
    ]
@@ -371,9 +390,9 @@
    "rule_note": "担保のS&P500（円建て）100%＋信用で日本株（0〜2倍）。信用金利 年2.8%を控除。判定は別PCの毎日の結果を使用",
    "status": "active",
    "as_of": "2026-12-16",
-   "return_pct": -3.53,
+   "return_pct": -3.47,
    "topix_pct": -4.29,
-   "excess_pct": 0.76,
+   "excess_pct": 0.82,
    "n_trades": 0,
    "win_rate": null,
    "avg_trade_pct": null,
@@ -405,11 +424,11 @@
     },
     {
      "date": "2026-12-15",
-     "value": 96.473
+     "value": 95.341
     },
     {
      "date": "2026-12-16",
-     "value": 96.473
+     "value": 96.529
     }
    ],
    "topix": [
