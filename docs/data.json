@@ -1,5 +1,5 @@
 {
- "generated_jst": "2026-12-17 04:32",
+ "generated_jst": "2026-12-17 11:07",
  "strategies": [
   {
    "id": "elite",
@@ -390,9 +390,9 @@
    "rule_note": "担保のS&P500（円建て）100%＋信用で日本株（0〜2倍）。信用金利 年2.8%を控除。判定は別PCの毎日の結果を使用",
    "status": "active",
    "as_of": "2026-12-16",
-   "return_pct": -3.47,
+   "return_pct": -4.77,
    "topix_pct": -4.29,
-   "excess_pct": 0.82,
+   "excess_pct": -0.48,
    "n_trades": 0,
    "win_rate": null,
    "avg_trade_pct": null,
@@ -424,11 +424,11 @@
     },
     {
      "date": "2026-12-15",
-     "value": 95.341
+     "value": 95.078
     },
     {
      "date": "2026-12-16",
-     "value": 96.529
+     "value": 95.235
     }
    ],
    "topix": [
