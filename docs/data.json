@@ -1,5 +1,5 @@
 {
- "generated_jst": "2026-12-18 10:18",
+ "generated_jst": "2026-12-19 00:52",
  "strategies": [
   {
    "id": "elite",
@@ -9,13 +9,13 @@
    "notion_title": "半年で500万円→5,000万円（10倍）最終マスター戦略設計書（全13ラウンド検証）",
    "rule_note": "1枠＝口座×レバレッジ÷枠数（ギア2：3.1倍÷2枠）",
    "status": "active",
-   "as_of": "2026-12-17",
-   "return_pct": -23.27,
-   "topix_pct": 1.86,
-   "excess_pct": -25.13,
-   "n_trades": 5,
-   "win_rate": 20.0,
-   "avg_trade_pct": -2.29,
+   "as_of": "2026-12-18",
+   "return_pct": -23.86,
+   "topix_pct": 2.62,
+   "excess_pct": -26.48,
+   "n_trades": 6,
+   "win_rate": 16.7,
+   "avg_trade_pct": -2.99,
    "n_open": 2,
    "curve": [
     {
@@ -77,6 +77,10 @@
     {
      "date": "2026-12-17",
      "value": 76.728
+    },
+    {
+     "date": "2026-12-18",
+     "value": 76.138
     }
    ],
    "topix": [
@@ -139,9 +143,24 @@
     {
      "date": "2026-12-17",
      "value": 101.862
+    },
+    {
+     "date": "2026-12-18",
+     "value": 102.621
     }
    ],
    "trades": [
+    {
+     "code": "9501",
+     "name": "東京電力ホールディングス",
+     "side": "空売り",
+     "engine": "E5",
+     "entry_date": "2026-12-16",
+     "exit_date": "2026-12-18",
+     "pl_pct": -6.5,
+     "contrib_pct": -10.08,
+     "reason": "損切り(+6.5%逆行)"
+    },
     {
      "code": "6324",
      "name": "ハーモニック・ドライブ・システムズ",
@@ -206,19 +225,19 @@
      "engine": "E5",
      "entry_date": "2026-12-15",
      "exit_date": "",
-     "pl_pct": 0.44,
-     "contrib_pct": 0.68,
+     "pl_pct": -0.64,
+     "contrib_pct": -0.99,
      "reason": "保有中"
     },
     {
-     "code": "9501",
-     "name": "東京電力ホールディングス",
+     "code": "9984",
+     "name": "ソフトバンクグループ",
      "side": "空売り",
      "engine": "E5",
-     "entry_date": "2026-12-16",
+     "entry_date": "2026-12-18",
      "exit_date": "",
-     "pl_pct": -5.33,
-     "contrib_pct": -8.26,
+     "pl_pct": 1.92,
+     "contrib_pct": 2.98,
      "reason": "保有中"
     }
    ]
@@ -231,10 +250,10 @@
    "notion_title": "嵐待ち3段ロケット — 再検証済みの最終戦略（2026-11-27）",
    "rule_note": "1段目：口座×3.2倍で1銘柄集中。E1の朝気配は始値で代用",
    "status": "active",
-   "as_of": "2026-12-17",
+   "as_of": "2026-12-18",
    "return_pct": -14.11,
-   "topix_pct": 1.86,
-   "excess_pct": -15.97,
+   "topix_pct": 2.62,
+   "excess_pct": -16.73,
    "n_trades": 3,
    "win_rate": 33.3,
    "avg_trade_pct": -1.42,
@@ -303,6 +322,10 @@
     {
      "date": "2026-12-17",
      "value": 85.893
+    },
+    {
+     "date": "2026-12-18",
+     "value": 85.893
     }
    ],
    "topix": [
@@ -369,6 +392,10 @@
     {
      "date": "2026-12-17",
      "value": 101.862
+    },
+    {
+     "date": "2026-12-18",
+     "value": 102.621
     }
    ],
    "trades": [
@@ -416,10 +443,10 @@
    "notion_title": "株探 主要20テーマ ローテーション10年バックテスト＆4段階レバレッジ運用モデル（新案B）レビュー資料",
    "rule_note": "担保のS&P500（円建て）100%＋信用で日本株（0〜2倍）。信用金利 年2.8%を控除。判定は別PCの毎日の結果を使用",
    "status": "active",
-   "as_of": "2026-12-17",
-   "return_pct": -4.15,
-   "topix_pct": -2.56,
-   "excess_pct": -1.59,
+   "as_of": "2026-12-18",
+   "return_pct": -0.13,
+   "topix_pct": -1.84,
+   "excess_pct": 1.71,
    "n_trades": 0,
    "win_rate": null,
    "avg_trade_pct": null,
@@ -459,7 +486,11 @@
     },
     {
      "date": "2026-12-17",
-     "value": 95.847
+     "value": 99.239
+    },
+    {
+     "date": "2026-12-18",
+     "value": 99.866
     }
    ],
    "topix": [
@@ -498,6 +529,10 @@
     {
      "date": "2026-12-17",
      "value": 97.436
+    },
+    {
+     "date": "2026-12-18",
+     "value": 98.162
     }
    ],
    "trades": [],
