@@ -1,5 +1,5 @@
 {
- "generated_jst": "2026-12-22 12:09",
+ "generated_jst": "2026-12-23 02:01",
  "strategies": [
   {
    "id": "elite",
@@ -9,14 +9,14 @@
    "notion_title": "半年で500万円→5,000万円（10倍）最終マスター戦略設計書（全13ラウンド検証）",
    "rule_note": "1枠＝口座×レバレッジ÷枠数（ギア2：3.1倍÷2枠）",
    "status": "active",
-   "as_of": "2026-12-21",
-   "return_pct": -35.52,
-   "topix_pct": 4.36,
-   "excess_pct": -39.88,
-   "n_trades": 8,
-   "win_rate": 12.5,
-   "avg_trade_pct": -3.74,
-   "n_open": 1,
+   "as_of": "2026-12-22",
+   "return_pct": -33.88,
+   "topix_pct": 4.68,
+   "excess_pct": -38.56,
+   "n_trades": 9,
+   "win_rate": 22.2,
+   "avg_trade_pct": -2.73,
+   "n_open": 2,
    "curve": [
     {
      "date": "2026-11-26",
@@ -85,6 +85,10 @@
     {
      "date": "2026-12-21",
      "value": 64.482
+    },
+    {
+     "date": "2026-12-22",
+     "value": 66.119
     }
    ],
    "topix": [
@@ -155,9 +159,24 @@
     {
      "date": "2026-12-21",
      "value": 104.364
+    },
+    {
+     "date": "2026-12-22",
+     "value": 104.68
     }
    ],
    "trades": [
+    {
+     "code": "6976",
+     "name": "太陽誘電",
+     "side": "空売り",
+     "engine": "E5",
+     "entry_date": "2026-12-21",
+     "exit_date": "2026-12-22",
+     "pl_pct": 5.31,
+     "contrib_pct": 8.23,
+     "reason": "利確(終値MA5割れ達成)"
+    },
     {
      "code": "4755",
      "name": "楽天グループ",
@@ -249,14 +268,25 @@
    ],
    "open": [
     {
-     "code": "6976",
-     "name": "太陽誘電",
+     "code": "9984",
+     "name": "ソフトバンクグループ",
      "side": "空売り",
      "engine": "E5",
-     "entry_date": "2026-12-21",
+     "entry_date": "2026-12-22",
      "exit_date": "",
-     "pl_pct": 3.18,
-     "contrib_pct": 4.93,
+     "pl_pct": 1.25,
+     "contrib_pct": 1.94,
+     "reason": "保有中"
+    },
+    {
+     "code": "9412",
+     "name": "スカパーＪＳＡＴ",
+     "side": "空売り",
+     "engine": "E5",
+     "entry_date": "2026-12-22",
+     "exit_date": "",
+     "pl_pct": -1.63,
+     "contrib_pct": -2.53,
      "reason": "保有中"
     }
    ]
@@ -269,10 +299,10 @@
    "notion_title": "嵐待ち3段ロケット — 再検証済みの最終戦略（2026-11-27）",
    "rule_note": "1段目：口座×3.2倍で1銘柄集中。E1の朝気配は始値で代用",
    "status": "active",
-   "as_of": "2026-12-21",
+   "as_of": "2026-12-22",
    "return_pct": -14.11,
-   "topix_pct": 4.36,
-   "excess_pct": -18.47,
+   "topix_pct": 4.68,
+   "excess_pct": -18.79,
    "n_trades": 3,
    "win_rate": 33.3,
    "avg_trade_pct": -1.42,
@@ -349,6 +379,10 @@
     {
      "date": "2026-12-21",
      "value": 85.893
+    },
+    {
+     "date": "2026-12-22",
+     "value": 85.893
     }
    ],
    "topix": [
@@ -423,6 +457,10 @@
     {
      "date": "2026-12-21",
      "value": 104.364
+    },
+    {
+     "date": "2026-12-22",
+     "value": 104.68
     }
    ],
    "trades": [
@@ -470,10 +508,10 @@
    "notion_title": "株探 主要20テーマ ローテーション10年バックテスト＆4段階レバレッジ運用モデル（新案B）レビュー資料",
    "rule_note": "担保のS&P500（円建て）100%＋信用で日本株（0〜2倍）。信用金利 年2.8%を控除。判定は別PCの毎日の結果を使用",
    "status": "active",
-   "as_of": "2026-12-21",
-   "return_pct": -0.65,
-   "topix_pct": -0.17,
-   "excess_pct": -0.48,
+   "as_of": "2026-12-22",
+   "return_pct": -4.61,
+   "topix_pct": 0.13,
+   "excess_pct": -4.74,
    "n_trades": 0,
    "win_rate": null,
    "avg_trade_pct": null,
@@ -521,7 +559,11 @@
     },
     {
      "date": "2026-12-21",
-     "value": 99.353
+     "value": 99.303
+    },
+    {
+     "date": "2026-12-22",
+     "value": 95.387
     }
    ],
    "topix": [
@@ -568,6 +610,10 @@
     {
      "date": "2026-12-21",
      "value": 99.829
+    },
+    {
+     "date": "2026-12-22",
+     "value": 100.131
     }
    ],
    "trades": [],
@@ -579,8 +625,8 @@
      "engine": "1.50倍",
      "entry_date": "2026-12-21",
      "exit_date": "",
-     "pl_pct": 2.73,
-     "contrib_pct": 0.68,
+     "pl_pct": 0.66,
+     "contrib_pct": 0.16,
      "reason": "保有中"
     },
     {
@@ -590,8 +636,8 @@
      "engine": "1.50倍",
      "entry_date": "2026-12-21",
      "exit_date": "",
-     "pl_pct": -3.23,
-     "contrib_pct": -0.81,
+     "pl_pct": -7.08,
+     "contrib_pct": -1.77,
      "reason": "保有中"
     },
     {
@@ -601,8 +647,8 @@
      "engine": "1.50倍",
      "entry_date": "2026-12-21",
      "exit_date": "",
-     "pl_pct": -2.22,
-     "contrib_pct": -0.55,
+     "pl_pct": -5.75,
+     "contrib_pct": -1.44,
      "reason": "保有中"
     },
     {
@@ -612,8 +658,8 @@
      "engine": "1.50倍",
      "entry_date": "2026-12-21",
      "exit_date": "",
-     "pl_pct": -0.95,
-     "contrib_pct": -0.24,
+     "pl_pct": -2.31,
+     "contrib_pct": -0.58,
      "reason": "保有中"
     },
     {
@@ -623,8 +669,8 @@
      "engine": "1.50倍",
      "entry_date": "2026-12-21",
      "exit_date": "",
-     "pl_pct": -0.76,
-     "contrib_pct": -0.19,
+     "pl_pct": -0.57,
+     "contrib_pct": -0.14,
      "reason": "保有中"
     },
     {
@@ -634,8 +680,8 @@
      "engine": "1.50倍",
      "entry_date": "2026-12-21",
      "exit_date": "",
-     "pl_pct": -3.18,
-     "contrib_pct": -0.79,
+     "pl_pct": -5.31,
+     "contrib_pct": -1.33,
      "reason": "保有中"
     }
    ]
