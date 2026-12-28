@@ -1,5 +1,5 @@
 {
- "generated_jst": "2026-12-26 11:07",
+ "generated_jst": "2026-12-29 05:13",
  "strategies": [
   {
    "id": "elite",
@@ -9,10 +9,10 @@
    "notion_title": "半年で500万円→5,000万円（10倍）最終マスター戦略設計書（全13ラウンド検証）",
    "rule_note": "1枠＝口座×レバレッジ÷枠数（ギア2：3.1倍÷2枠）",
    "status": "active",
-   "as_of": "2026-12-25",
-   "return_pct": -30.03,
-   "topix_pct": 4.4,
-   "excess_pct": -34.43,
+   "as_of": "2026-12-28",
+   "return_pct": -32.11,
+   "topix_pct": 4.55,
+   "excess_pct": -36.66,
    "n_trades": 11,
    "win_rate": 36.4,
    "avg_trade_pct": -1.86,
@@ -101,6 +101,10 @@
     {
      "date": "2026-12-25",
      "value": 69.974
+    },
+    {
+     "date": "2026-12-28",
+     "value": 67.888
     }
    ],
    "topix": [
@@ -187,6 +191,10 @@
     {
      "date": "2026-12-25",
      "value": 104.398
+    },
+    {
+     "date": "2026-12-28",
+     "value": 104.548
     }
    ],
    "trades": [
@@ -320,8 +328,8 @@
      "engine": "E5",
      "entry_date": "2026-12-23",
      "exit_date": "",
-     "pl_pct": -0.78,
-     "contrib_pct": -1.21,
+     "pl_pct": -2.68,
+     "contrib_pct": -4.15,
      "reason": "保有中"
     }
    ]
@@ -334,10 +342,10 @@
    "notion_title": "嵐待ち3段ロケット — 再検証済みの最終戦略（2026-11-27）",
    "rule_note": "1段目：口座×3.2倍で1銘柄集中。E1の朝気配は始値で代用",
    "status": "active",
-   "as_of": "2026-12-25",
+   "as_of": "2026-12-28",
    "return_pct": -14.11,
-   "topix_pct": 4.4,
-   "excess_pct": -18.51,
+   "topix_pct": 4.55,
+   "excess_pct": -18.66,
    "n_trades": 3,
    "win_rate": 33.3,
    "avg_trade_pct": -1.42,
@@ -430,6 +438,10 @@
     {
      "date": "2026-12-25",
      "value": 85.893
+    },
+    {
+     "date": "2026-12-28",
+     "value": 85.893
     }
    ],
    "topix": [
@@ -520,6 +532,10 @@
     {
      "date": "2026-12-25",
      "value": 104.398
+    },
+    {
+     "date": "2026-12-28",
+     "value": 104.548
     }
    ],
    "trades": [
@@ -567,10 +583,10 @@
    "notion_title": "株探 主要20テーマ ローテーション10年バックテスト＆4段階レバレッジ運用モデル（新案B）レビュー資料",
    "rule_note": "担保のS&P500（円建て）100%＋信用で日本株（0〜2倍）。信用金利 年2.8%を控除。判定は別PCの毎日の結果を使用",
    "status": "active",
-   "as_of": "2026-12-25",
-   "return_pct": -5.3,
-   "topix_pct": -0.14,
-   "excess_pct": -5.16,
+   "as_of": "2026-12-28",
+   "return_pct": -4.6,
+   "topix_pct": 0.0,
+   "excess_pct": -4.6,
    "n_trades": 0,
    "win_rate": null,
    "avg_trade_pct": null,
@@ -635,6 +651,10 @@
     {
      "date": "2026-12-25",
      "value": 94.698
+    },
+    {
+     "date": "2026-12-28",
+     "value": 95.396
     }
    ],
    "topix": [
@@ -697,6 +717,10 @@
     {
      "date": "2026-12-25",
      "value": 99.862
+    },
+    {
+     "date": "2026-12-28",
+     "value": 100.005
     }
    ],
    "trades": [],
@@ -708,8 +732,8 @@
      "engine": "1.50倍",
      "entry_date": "2026-12-21",
      "exit_date": "",
-     "pl_pct": 0.89,
-     "contrib_pct": 0.22,
+     "pl_pct": -1.48,
+     "contrib_pct": -0.37,
      "reason": "保有中"
     },
     {
@@ -719,8 +743,8 @@
      "engine": "1.50倍",
      "entry_date": "2026-12-21",
      "exit_date": "",
-     "pl_pct": -8.28,
-     "contrib_pct": -2.07,
+     "pl_pct": -7.79,
+     "contrib_pct": -1.95,
      "reason": "保有中"
     },
     {
@@ -730,8 +754,8 @@
      "engine": "1.50倍",
      "entry_date": "2026-12-21",
      "exit_date": "",
-     "pl_pct": -10.74,
-     "contrib_pct": -2.69,
+     "pl_pct": -10.11,
+     "contrib_pct": -2.53,
      "reason": "保有中"
     },
     {
@@ -741,8 +765,8 @@
      "engine": "1.50倍",
      "entry_date": "2026-12-21",
      "exit_date": "",
-     "pl_pct": -3.07,
-     "contrib_pct": -0.77,
+     "pl_pct": -1.96,
+     "contrib_pct": -0.49,
      "reason": "保有中"
     },
     {
@@ -752,8 +776,8 @@
      "engine": "1.50倍",
      "entry_date": "2026-12-21",
      "exit_date": "",
-     "pl_pct": -0.83,
-     "contrib_pct": -0.21,
+     "pl_pct": -0.25,
+     "contrib_pct": -0.06,
      "reason": "保有中"
     },
     {
@@ -763,8 +787,8 @@
      "engine": "1.50倍",
      "entry_date": "2026-12-21",
      "exit_date": "",
-     "pl_pct": -8.18,
-     "contrib_pct": -2.04,
+     "pl_pct": -7.21,
+     "contrib_pct": -1.8,
      "reason": "保有中"
     }
    ]
