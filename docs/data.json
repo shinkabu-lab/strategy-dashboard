@@ -1,5 +1,5 @@
 {
- "generated_jst": "2026-12-31 02:12",
+ "generated_jst": "2026-12-31 11:19",
  "strategies": [
   {
    "id": "elite",
@@ -357,10 +357,10 @@
    "notion_title": "嵐待ち3段ロケット — 再検証済みの最終戦略（2026-11-27）",
    "rule_note": "1段目：口座×3.2倍で1銘柄集中。E1の朝気配は始値で代用",
    "status": "active",
-   "as_of": "2026-12-29",
+   "as_of": "2026-12-30",
    "return_pct": -14.11,
-   "topix_pct": 5.62,
-   "excess_pct": -19.73,
+   "topix_pct": 6.28,
+   "excess_pct": -20.39,
    "n_trades": 3,
    "win_rate": 33.3,
    "avg_trade_pct": -1.42,
@@ -461,6 +461,10 @@
     {
      "date": "2026-12-29",
      "value": 85.893
+    },
+    {
+     "date": "2026-12-30",
+     "value": 85.893
     }
    ],
    "topix": [
@@ -559,6 +563,10 @@
     {
      "date": "2026-12-29",
      "value": 105.617
+    },
+    {
+     "date": "2026-12-30",
+     "value": 106.28
     }
    ],
    "trades": [
@@ -607,9 +615,9 @@
    "rule_note": "担保のS&P500（円建て）100%＋信用で日本株（0〜2倍）。信用金利 年2.8%を控除。判定は別PCの毎日の結果を使用",
    "status": "active",
    "as_of": "2026-12-30",
-   "return_pct": -1.95,
+   "return_pct": -1.36,
    "topix_pct": 1.66,
-   "excess_pct": -3.61,
+   "excess_pct": -3.02,
    "n_trades": 0,
    "win_rate": null,
    "avg_trade_pct": null,
@@ -681,11 +689,11 @@
     },
     {
      "date": "2026-12-29",
-     "value": 98.846
+     "value": 99.036
     },
     {
      "date": "2026-12-30",
-     "value": 98.05
+     "value": 98.64
     }
    ],
    "topix": [
