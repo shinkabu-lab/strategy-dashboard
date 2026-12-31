@@ -1,5 +1,5 @@
 {
- "generated_jst": "2027-01-01 00:57",
+ "generated_jst": "2027-01-01 01:30",
  "strategies": [
   {
    "id": "elite",
@@ -615,9 +615,9 @@
    "rule_note": "担保のS&P500（円建て）100%＋信用で日本株（0〜2倍）。信用金利 年2.8%を控除。判定は別PCの毎日の結果を使用",
    "status": "active",
    "as_of": "2026-12-30",
-   "return_pct": -2.02,
+   "return_pct": -1.96,
    "topix_pct": 1.66,
-   "excess_pct": -3.68,
+   "excess_pct": -3.62,
    "n_trades": 0,
    "win_rate": null,
    "avg_trade_pct": null,
@@ -693,7 +693,7 @@
     },
     {
      "date": "2026-12-30",
-     "value": 97.983
+     "value": 98.037
     }
    ],
    "topix": [
@@ -841,109 +841,109 @@
    ]
   },
   {
-   "id": "kioxia",
-   "name": "あばね式 キオクシアブレイク",
-   "description": "キオクシアHDの日計り。寄り後15分レンジブレイク＋後場ブレイク",
+   "id": "kioxia_orb",
+   "name": "あばね式 キオクシア 寄り後15分ブレイク",
+   "description": "キオクシアHDの日計り。寄り後15分レンジブレイク",
    "start_date": "2026-12-01",
    "notion_title": null,
-   "rule_note": "寄り後15分／前場の高安を抜けた方向に、口座の50%ずつ（レバレッジなし）。損切りはレンジ反対側、残りは大引け決済。往復コスト0.1%を控除",
+   "rule_note": "寄り付きから15分間の高安を抜けた方向に売買。口座の100%（レバレッジなし）、1日1回。損切りはレンジ反対側、残りは大引け決済。往復コスト0.1%を控除",
    "status": "active",
    "as_of": "2026-12-30",
-   "return_pct": 1.07,
+   "return_pct": -9.24,
    "topix_pct": 2.65,
-   "excess_pct": -1.58,
-   "n_trades": 33,
-   "win_rate": 45.5,
-   "avg_trade_pct": 0.09,
+   "excess_pct": -11.89,
+   "n_trades": 21,
+   "win_rate": 38.1,
+   "avg_trade_pct": -0.41,
    "n_open": 0,
    "curve": [
     {
      "date": "2026-12-01",
-     "value": 97.089
+     "value": 97.514
     },
     {
      "date": "2026-12-02",
-     "value": 100.11
+     "value": 100.548
     },
     {
      "date": "2026-12-03",
-     "value": 104.638
+     "value": 107.26
     },
     {
      "date": "2026-12-04",
-     "value": 103.831
+     "value": 100.259
     },
     {
      "date": "2026-12-07",
-     "value": 101.531
+     "value": 95.816
     },
     {
      "date": "2026-12-08",
-     "value": 99.96
+     "value": 92.852
     },
     {
      "date": "2026-12-09",
-     "value": 99.498
+     "value": 93.3
     },
     {
      "date": "2026-12-10",
-     "value": 101.304
+     "value": 96.686
     },
     {
      "date": "2026-12-11",
-     "value": 101.304
+     "value": 96.686
     },
     {
      "date": "2026-12-14",
-     "value": 100.964
+     "value": 96.039
     },
     {
      "date": "2026-12-15",
-     "value": 98.855
+     "value": 93.67
     },
     {
      "date": "2026-12-16",
-     "value": 99.395
+     "value": 91.278
     },
     {
      "date": "2026-12-17",
-     "value": 101.47
+     "value": 95.312
     },
     {
      "date": "2026-12-18",
-     "value": 100.266
+     "value": 93.05
     },
     {
      "date": "2026-12-21",
-     "value": 101.447
+     "value": 95.242
     },
     {
      "date": "2026-12-22",
-     "value": 100.332
+     "value": 92.995
     },
     {
      "date": "2026-12-23",
-     "value": 99.908
+     "value": 92.209
     },
     {
      "date": "2026-12-24",
-     "value": 100.645
+     "value": 93.692
     },
     {
      "date": "2026-12-25",
-     "value": 100.112
+     "value": 92.7
     },
     {
      "date": "2026-12-28",
-     "value": 101.091
+     "value": 94.047
     },
     {
      "date": "2026-12-29",
-     "value": 100.151
+     "value": 92.297
     },
     {
      "date": "2026-12-30",
-     "value": 101.074
+     "value": 90.764
     }
    ],
    "topix": [
@@ -1045,19 +1045,8 @@
      "entry_date": "2026-12-30",
      "exit_date": "2026-12-30",
      "pl_pct": -1.66,
-     "contrib_pct": -0.83,
+     "contrib_pct": -1.66,
      "reason": "損切り(レンジ反対側)"
-    },
-    {
-     "code": "285A",
-     "name": "キオクシアHD",
-     "side": "買い",
-     "engine": "後場",
-     "entry_date": "2026-12-30",
-     "exit_date": "2026-12-30",
-     "pl_pct": 3.51,
-     "contrib_pct": 1.75,
-     "reason": "大引け"
     },
     {
      "code": "285A",
@@ -1067,7 +1056,7 @@
      "entry_date": "2026-12-29",
      "exit_date": "2026-12-29",
      "pl_pct": -1.86,
-     "contrib_pct": -0.93,
+     "contrib_pct": -1.86,
      "reason": "損切り(レンジ反対側)"
     },
     {
@@ -1078,18 +1067,7 @@
      "entry_date": "2026-12-28",
      "exit_date": "2026-12-28",
      "pl_pct": 1.45,
-     "contrib_pct": 0.73,
-     "reason": "大引け"
-    },
-    {
-     "code": "285A",
-     "name": "キオクシアHD",
-     "side": "空売り",
-     "engine": "後場",
-     "entry_date": "2026-12-28",
-     "exit_date": "2026-12-28",
-     "pl_pct": 0.5,
-     "contrib_pct": 0.25,
+     "contrib_pct": 1.45,
      "reason": "大引け"
     },
     {
@@ -1100,7 +1078,7 @@
      "entry_date": "2026-12-25",
      "exit_date": "2026-12-25",
      "pl_pct": -1.06,
-     "contrib_pct": -0.53,
+     "contrib_pct": -1.06,
      "reason": "大引け"
     },
     {
@@ -1111,18 +1089,7 @@
      "entry_date": "2026-12-24",
      "exit_date": "2026-12-24",
      "pl_pct": 1.61,
-     "contrib_pct": 0.8,
-     "reason": "大引け"
-    },
-    {
-     "code": "285A",
-     "name": "キオクシアHD",
-     "side": "空売り",
-     "engine": "後場",
-     "entry_date": "2026-12-24",
-     "exit_date": "2026-12-24",
-     "pl_pct": -0.13,
-     "contrib_pct": -0.07,
+     "contrib_pct": 1.61,
      "reason": "大引け"
     },
     {
@@ -1133,7 +1100,7 @@
      "entry_date": "2026-12-23",
      "exit_date": "2026-12-23",
      "pl_pct": -0.85,
-     "contrib_pct": -0.42,
+     "contrib_pct": -0.85,
      "reason": "大引け"
     },
     {
@@ -1144,19 +1111,8 @@
      "entry_date": "2026-12-22",
      "exit_date": "2026-12-22",
      "pl_pct": -2.36,
-     "contrib_pct": -1.18,
+     "contrib_pct": -2.36,
      "reason": "損切り(レンジ反対側)"
-    },
-    {
-     "code": "285A",
-     "name": "キオクシアHD",
-     "side": "空売り",
-     "engine": "後場",
-     "entry_date": "2026-12-22",
-     "exit_date": "2026-12-22",
-     "pl_pct": 0.16,
-     "contrib_pct": 0.08,
-     "reason": "大引け"
     },
     {
      "code": "285A",
@@ -1166,7 +1122,7 @@
      "entry_date": "2026-12-21",
      "exit_date": "2026-12-21",
      "pl_pct": 2.36,
-     "contrib_pct": 1.18,
+     "contrib_pct": 2.36,
      "reason": "大引け"
     },
     {
@@ -1177,7 +1133,7 @@
      "entry_date": "2026-12-18",
      "exit_date": "2026-12-18",
      "pl_pct": -2.37,
-     "contrib_pct": -1.19,
+     "contrib_pct": -2.37,
      "reason": "損切り(レンジ反対側)"
     },
     {
@@ -1188,18 +1144,7 @@
      "entry_date": "2026-12-17",
      "exit_date": "2026-12-17",
      "pl_pct": 4.42,
-     "contrib_pct": 2.21,
-     "reason": "大引け"
-    },
-    {
-     "code": "285A",
-     "name": "キオクシアHD",
-     "side": "買い",
-     "engine": "後場",
-     "entry_date": "2026-12-17",
-     "exit_date": "2026-12-17",
-     "pl_pct": -0.24,
-     "contrib_pct": -0.12,
+     "contrib_pct": 4.42,
      "reason": "大引け"
     },
     {
@@ -1210,19 +1155,8 @@
      "entry_date": "2026-12-16",
      "exit_date": "2026-12-16",
      "pl_pct": -2.55,
-     "contrib_pct": -1.28,
+     "contrib_pct": -2.55,
      "reason": "損切り(レンジ反対側)"
-    },
-    {
-     "code": "285A",
-     "name": "キオクシアHD",
-     "side": "買い",
-     "engine": "後場",
-     "entry_date": "2026-12-16",
-     "exit_date": "2026-12-16",
-     "pl_pct": 3.65,
-     "contrib_pct": 1.82,
-     "reason": "大引け"
     },
     {
      "code": "285A",
@@ -1232,19 +1166,8 @@
      "entry_date": "2026-12-15",
      "exit_date": "2026-12-15",
      "pl_pct": -2.47,
-     "contrib_pct": -1.23,
+     "contrib_pct": -2.47,
      "reason": "損切り(レンジ反対側)"
-    },
-    {
-     "code": "285A",
-     "name": "キオクシアHD",
-     "side": "空売り",
-     "engine": "後場",
-     "entry_date": "2026-12-15",
-     "exit_date": "2026-12-15",
-     "pl_pct": -1.71,
-     "contrib_pct": -0.86,
-     "reason": "大引け"
     },
     {
      "code": "285A",
@@ -1254,7 +1177,7 @@
      "entry_date": "2026-12-14",
      "exit_date": "2026-12-14",
      "pl_pct": -0.67,
-     "contrib_pct": -0.34,
+     "contrib_pct": -0.67,
      "reason": "大引け"
     },
     {
@@ -1265,7 +1188,7 @@
      "entry_date": "2026-12-10",
      "exit_date": "2026-12-10",
      "pl_pct": 3.63,
-     "contrib_pct": 1.81,
+     "contrib_pct": 3.63,
      "reason": "大引け"
     },
     {
@@ -1276,18 +1199,7 @@
      "entry_date": "2026-12-09",
      "exit_date": "2026-12-09",
      "pl_pct": 0.48,
-     "contrib_pct": 0.24,
-     "reason": "大引け"
-    },
-    {
-     "code": "285A",
-     "name": "キオクシアHD",
-     "side": "空売り",
-     "engine": "後場",
-     "entry_date": "2026-12-09",
-     "exit_date": "2026-12-09",
-     "pl_pct": -1.41,
-     "contrib_pct": -0.7,
+     "contrib_pct": 0.48,
      "reason": "大引け"
     },
     {
@@ -1298,7 +1210,7 @@
      "entry_date": "2026-12-08",
      "exit_date": "2026-12-08",
      "pl_pct": -3.09,
-     "contrib_pct": -1.55,
+     "contrib_pct": -3.09,
      "reason": "大引け"
     },
     {
@@ -1309,7 +1221,7 @@
      "entry_date": "2026-12-07",
      "exit_date": "2026-12-07",
      "pl_pct": -4.43,
-     "contrib_pct": -2.22,
+     "contrib_pct": -4.43,
      "reason": "損切り(レンジ反対側)"
     },
     {
@@ -1320,19 +1232,8 @@
      "entry_date": "2026-12-04",
      "exit_date": "2026-12-04",
      "pl_pct": -6.53,
-     "contrib_pct": -3.26,
+     "contrib_pct": -6.53,
      "reason": "損切り(レンジ反対側)"
-    },
-    {
-     "code": "285A",
-     "name": "キオクシアHD",
-     "side": "空売り",
-     "engine": "後場",
-     "entry_date": "2026-12-04",
-     "exit_date": "2026-12-04",
-     "pl_pct": 4.99,
-     "contrib_pct": 2.49,
-     "reason": "大引け"
     },
     {
      "code": "285A",
@@ -1342,18 +1243,7 @@
      "entry_date": "2026-12-03",
      "exit_date": "2026-12-03",
      "pl_pct": 6.68,
-     "contrib_pct": 3.34,
-     "reason": "大引け"
-    },
-    {
-     "code": "285A",
-     "name": "キオクシアHD",
-     "side": "買い",
-     "engine": "後場",
-     "entry_date": "2026-12-03",
-     "exit_date": "2026-12-03",
-     "pl_pct": 2.37,
-     "contrib_pct": 1.19,
+     "contrib_pct": 6.68,
      "reason": "大引け"
     },
     {
@@ -1364,18 +1254,7 @@
      "entry_date": "2026-12-02",
      "exit_date": "2026-12-02",
      "pl_pct": 3.11,
-     "contrib_pct": 1.56,
-     "reason": "大引け"
-    },
-    {
-     "code": "285A",
-     "name": "キオクシアHD",
-     "side": "空売り",
-     "engine": "後場",
-     "entry_date": "2026-12-02",
-     "exit_date": "2026-12-02",
-     "pl_pct": 3.11,
-     "contrib_pct": 1.56,
+     "contrib_pct": 3.11,
      "reason": "大引け"
     },
     {
@@ -1386,8 +1265,329 @@
      "entry_date": "2026-12-01",
      "exit_date": "2026-12-01",
      "pl_pct": -2.49,
-     "contrib_pct": -1.24,
+     "contrib_pct": -2.49,
      "reason": "損切り(レンジ反対側)"
+    }
+   ],
+   "open": []
+  },
+  {
+   "id": "kioxia_pm",
+   "name": "あばね式 キオクシア 後場ブレイク",
+   "description": "キオクシアHDの日計り。前場の高安を後場にブレイク",
+   "start_date": "2026-12-01",
+   "notion_title": null,
+   "rule_note": "前場の高安を後場に抜けた方向に売買。口座の100%（レバレッジなし）、1日1回。損切りはレンジ反対側、残りは大引け決済。往復コスト0.1%を控除",
+   "status": "active",
+   "as_of": "2026-12-30",
+   "return_pct": 11.68,
+   "topix_pct": 2.65,
+   "excess_pct": 9.03,
+   "n_trades": 12,
+   "win_rate": 58.3,
+   "avg_trade_pct": 0.96,
+   "n_open": 0,
+   "curve": [
+    {
+     "date": "2026-12-01",
+     "value": 96.664
+    },
+    {
+     "date": "2026-12-02",
+     "value": 99.672
+    },
+    {
+     "date": "2026-12-03",
+     "value": 102.035
+    },
+    {
+     "date": "2026-12-04",
+     "value": 107.121
+    },
+    {
+     "date": "2026-12-07",
+     "value": 107.121
+    },
+    {
+     "date": "2026-12-08",
+     "value": 107.121
+    },
+    {
+     "date": "2026-12-09",
+     "value": 105.614
+    },
+    {
+     "date": "2026-12-10",
+     "value": 105.614
+    },
+    {
+     "date": "2026-12-11",
+     "value": 105.614
+    },
+    {
+     "date": "2026-12-14",
+     "value": 105.614
+    },
+    {
+     "date": "2026-12-15",
+     "value": 103.806
+    },
+    {
+     "date": "2026-12-16",
+     "value": 107.591
+    },
+    {
+     "date": "2026-12-17",
+     "value": 107.328
+    },
+    {
+     "date": "2026-12-18",
+     "value": 107.328
+    },
+    {
+     "date": "2026-12-21",
+     "value": 107.328
+    },
+    {
+     "date": "2026-12-22",
+     "value": 107.502
+    },
+    {
+     "date": "2026-12-23",
+     "value": 107.502
+    },
+    {
+     "date": "2026-12-24",
+     "value": 107.358
+    },
+    {
+     "date": "2026-12-25",
+     "value": 107.358
+    },
+    {
+     "date": "2026-12-28",
+     "value": 107.899
+    },
+    {
+     "date": "2026-12-29",
+     "value": 107.899
+    },
+    {
+     "date": "2026-12-30",
+     "value": 111.681
+    }
+   ],
+   "topix": [
+    {
+     "date": "2026-12-01",
+     "value": 100.679
+    },
+    {
+     "date": "2026-12-02",
+     "value": 100.991
+    },
+    {
+     "date": "2026-12-03",
+     "value": 102.753
+    },
+    {
+     "date": "2026-12-04",
+     "value": 100.972
+    },
+    {
+     "date": "2026-12-07",
+     "value": 100.367
+    },
+    {
+     "date": "2026-12-08",
+     "value": 100.376
+    },
+    {
+     "date": "2026-12-09",
+     "value": 99.8
+    },
+    {
+     "date": "2026-12-10",
+     "value": 100.411
+    },
+    {
+     "date": "2026-12-11",
+     "value": 97.437
+    },
+    {
+     "date": "2026-12-14",
+     "value": 98.368
+    },
+    {
+     "date": "2026-12-15",
+     "value": 97.607
+    },
+    {
+     "date": "2026-12-16",
+     "value": 96.64
+    },
+    {
+     "date": "2026-12-17",
+     "value": 98.384
+    },
+    {
+     "date": "2026-12-18",
+     "value": 99.116
+    },
+    {
+     "date": "2026-12-21",
+     "value": 100.8
+    },
+    {
+     "date": "2026-12-22",
+     "value": 101.105
+    },
+    {
+     "date": "2026-12-23",
+     "value": 100.54
+    },
+    {
+     "date": "2026-12-24",
+     "value": 101.203
+    },
+    {
+     "date": "2026-12-25",
+     "value": 100.833
+    },
+    {
+     "date": "2026-12-28",
+     "value": 100.977
+    },
+    {
+     "date": "2026-12-29",
+     "value": 102.01
+    },
+    {
+     "date": "2026-12-30",
+     "value": 102.65
+    }
+   ],
+   "trades": [
+    {
+     "code": "285A",
+     "name": "キオクシアHD",
+     "side": "買い",
+     "engine": "後場",
+     "entry_date": "2026-12-30",
+     "exit_date": "2026-12-30",
+     "pl_pct": 3.51,
+     "contrib_pct": 3.51,
+     "reason": "大引け"
+    },
+    {
+     "code": "285A",
+     "name": "キオクシアHD",
+     "side": "空売り",
+     "engine": "後場",
+     "entry_date": "2026-12-28",
+     "exit_date": "2026-12-28",
+     "pl_pct": 0.5,
+     "contrib_pct": 0.5,
+     "reason": "大引け"
+    },
+    {
+     "code": "285A",
+     "name": "キオクシアHD",
+     "side": "空売り",
+     "engine": "後場",
+     "entry_date": "2026-12-24",
+     "exit_date": "2026-12-24",
+     "pl_pct": -0.13,
+     "contrib_pct": -0.13,
+     "reason": "大引け"
+    },
+    {
+     "code": "285A",
+     "name": "キオクシアHD",
+     "side": "空売り",
+     "engine": "後場",
+     "entry_date": "2026-12-22",
+     "exit_date": "2026-12-22",
+     "pl_pct": 0.16,
+     "contrib_pct": 0.16,
+     "reason": "大引け"
+    },
+    {
+     "code": "285A",
+     "name": "キオクシアHD",
+     "side": "買い",
+     "engine": "後場",
+     "entry_date": "2026-12-17",
+     "exit_date": "2026-12-17",
+     "pl_pct": -0.24,
+     "contrib_pct": -0.24,
+     "reason": "大引け"
+    },
+    {
+     "code": "285A",
+     "name": "キオクシアHD",
+     "side": "買い",
+     "engine": "後場",
+     "entry_date": "2026-12-16",
+     "exit_date": "2026-12-16",
+     "pl_pct": 3.65,
+     "contrib_pct": 3.65,
+     "reason": "大引け"
+    },
+    {
+     "code": "285A",
+     "name": "キオクシアHD",
+     "side": "空売り",
+     "engine": "後場",
+     "entry_date": "2026-12-15",
+     "exit_date": "2026-12-15",
+     "pl_pct": -1.71,
+     "contrib_pct": -1.71,
+     "reason": "大引け"
+    },
+    {
+     "code": "285A",
+     "name": "キオクシアHD",
+     "side": "空売り",
+     "engine": "後場",
+     "entry_date": "2026-12-09",
+     "exit_date": "2026-12-09",
+     "pl_pct": -1.41,
+     "contrib_pct": -1.41,
+     "reason": "大引け"
+    },
+    {
+     "code": "285A",
+     "name": "キオクシアHD",
+     "side": "空売り",
+     "engine": "後場",
+     "entry_date": "2026-12-04",
+     "exit_date": "2026-12-04",
+     "pl_pct": 4.99,
+     "contrib_pct": 4.99,
+     "reason": "大引け"
+    },
+    {
+     "code": "285A",
+     "name": "キオクシアHD",
+     "side": "買い",
+     "engine": "後場",
+     "entry_date": "2026-12-03",
+     "exit_date": "2026-12-03",
+     "pl_pct": 2.37,
+     "contrib_pct": 2.37,
+     "reason": "大引け"
+    },
+    {
+     "code": "285A",
+     "name": "キオクシアHD",
+     "side": "空売り",
+     "engine": "後場",
+     "entry_date": "2026-12-02",
+     "exit_date": "2026-12-02",
+     "pl_pct": 3.11,
+     "contrib_pct": 3.11,
+     "reason": "大引け"
     },
     {
      "code": "285A",
@@ -1397,7 +1597,7 @@
      "entry_date": "2026-12-01",
      "exit_date": "2026-12-01",
      "pl_pct": -3.34,
-     "contrib_pct": -1.67,
+     "contrib_pct": -3.34,
      "reason": "大引け"
     }
    ],
