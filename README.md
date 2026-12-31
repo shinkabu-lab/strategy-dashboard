@@ -4,6 +4,7 @@ Notion「株」DB の戦略を、設定日から毎日フォワードテスト�
 
 - 実行: 平日 18:30 JST（`.github/workflows/dashboard.yml`）
 - 本体: `build_dashboard.py` → `docs/index.html`, `docs/data.json`
+- キオクシアブレイク: `kioxia_eval.py` が J-Quants の1分足から毎回計算し直す
 - 戦略一覧: `strategies.json`（Notion の「ダッシュボードID」「日付」があればそちらを優先）
 
 ## Secrets

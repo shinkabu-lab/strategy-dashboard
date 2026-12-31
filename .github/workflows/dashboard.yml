@@ -48,6 +48,12 @@ jobs:
           THEMEB_CSV_URL: ${{ secrets.THEMEB_CSV_URL }}
         run: python themeb_eval.py "$THEMEB_CSV_URL" sources/themeB
 
+      - name: Kioxia breakout forward test (from J-Quants 1-minute bars)
+        continue-on-error: true      # 失敗しても他の戦略は更新する
+        env:
+          JQUANTS_API_KEY: ${{ secrets.JQUANTS_API_KEY }}
+        run: python kioxia_eval.py 2026-12-01 sources/kioxia
+
       - name: Build dashboard
         env:
           JQUANTS_API_KEY: ${{ secrets.JQUANTS_API_KEY }}
