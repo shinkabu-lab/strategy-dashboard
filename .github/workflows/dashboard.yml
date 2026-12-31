@@ -52,7 +52,7 @@ jobs:
         continue-on-error: true      # 失敗しても他の戦略は更新する
         env:
           JQUANTS_API_KEY: ${{ secrets.JQUANTS_API_KEY }}
-        run: python kioxia_eval.py 2026-12-01 sources/kioxia
+        run: python kioxia_eval.py 2026-12-01 sources
 
       - name: Build dashboard
         env:

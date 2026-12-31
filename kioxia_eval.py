@@ -7,10 +7,10 @@
 
 約定の仮定: 抜けた価格（窓を開けて抜けた分はその足の始値）で建て、損切りも同じ考え方。
 同じ1分足の中で建値と損切りの両方に触れたときは、損切りになったとみなす（不利な側に倒す）。
-資金配分: 口座の50%ずつ（レバレッジなし）。売買コストは往復0.1%を控除。
+資金配分: 2つのルールは別々の口座とみなし、それぞれ口座の100%で建てる（レバレッジなし）。売買コストは往復0.1%を控除。
 
 使い方: python kioxia_eval.py <開始日 YYYY-MM-DD> <出力フォルダ>
-  出力: <出力フォルダ>/ledger/equity.csv, trades.csv（ダッシュボード共通形式）
+  出力: <出力フォルダ>/kioxia_orb と kioxia_pm の下の ledger/equity.csv, trades.csv（ダッシュボード共通形式）
 環境変数: JQUANTS_API_KEY（必須）
 """
 from __future__ import annotations
@@ -24,7 +24,8 @@ from pathlib import Path
 import pandas as pd
 
 CODE, NAME = "285A", "キオクシアHD"
-WEIGHT = 0.5            # 1ルールあたり、口座に対する建玉の比率
+WEIGHT = 1.0            # 口座に対する建玉の比率
+RULES = {"kioxia_orb": "ORB15", "kioxia_pm": "後場"}   # ダッシュボードID → ルール名
 COST = 0.001            # 往復の売買コスト
 LAST_ENTRY = 15 * 60 + 25   # これ以降は新規に建てない（引けの板寄せを除く）
 
@@ -80,7 +81,7 @@ def day_trades(g: pd.DataFrame) -> list[tuple[str, dict]]:
     return out
 
 
-def simulate(df: pd.DataFrame, start: str) -> tuple[list[dict], list[dict]]:
+def simulate(df: pd.DataFrame, start: str, rule: str) -> tuple[list[dict], list[dict]]:
     df = df.dropna(subset=["O", "H", "L", "C"]).copy()
     df["Day"] = pd.to_datetime(df["Date"]).dt.strftime("%Y-%m-%d")
     nav, trades = 100.0, []
@@ -90,7 +91,7 @@ def simulate(df: pd.DataFrame, start: str) -> tuple[list[dict], list[dict]]:
         if g["Time"].max() < "15:30":       # 大引けまで揃っていない日は、揃ってから計算する
             print(f"[warn] {day} は大引けの足がないため飛ばします", file=sys.stderr)
             continue
-        res = day_trades(g)
+        res = [(name, t) for name, t in day_trades(g) if name == rule]
         nav *= 1 + sum(WEIGHT * t["ret"] for _, t in res)
         for name, t in res:
             trades.append({"code": CODE, "name": NAME, "side": t["side"], "engine": name,
@@ -118,13 +119,14 @@ def main() -> None:
     frm = (date.fromisoformat(start) - timedelta(days=10)).strftime("%Y%m%d")
     df = jq.ClientV2(api_key=key).get_eq_bars_minute(
         code=CODE + "0", from_yyyymmdd=frm, to_yyyymmdd=date.today().strftime("%Y%m%d"))
-    curve, trades = simulate(df, start)
-    if not curve or curve[-1]["date"] < start:
-        sys.exit("1分足が1日分も取れませんでした")
-    write_csv(out / "ledger" / "equity.csv", curve, ["date", "value"])
-    write_csv(out / "ledger" / "trades.csv", trades,
-              ["code", "name", "side", "engine", "entry_date", "exit_date", "pl_pct", "contrib_pct", "reason"])
-    print(f"キオクシア {curve[-1]['date']} まで → 口座 {curve[-1]['value']} / 売買 {len(trades)}件")
+    for sid, rule in RULES.items():
+        curve, trades = simulate(df, start, rule)
+        if not curve or curve[-1]["date"] < start:
+            sys.exit("1分足が1日分も取れませんでした")
+        write_csv(out / sid / "ledger" / "equity.csv", curve, ["date", "value"])
+        write_csv(out / sid / "ledger" / "trades.csv", trades,
+                  ["code", "name", "side", "engine", "entry_date", "exit_date", "pl_pct", "contrib_pct", "reason"])
+        print(f"キオクシア {rule} {curve[-1]['date']} まで → 口座 {curve[-1]['value']} / 売買 {len(trades)}件")
 
 
 if __name__ == "__main__":
