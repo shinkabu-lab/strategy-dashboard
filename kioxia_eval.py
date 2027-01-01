@@ -10,6 +10,7 @@
 資金配分: 2つのルールは別々の口座とみなし、それぞれ口座の100%で建てる（レバレッジなし）。売買コストは往復0.1%を控除。
 
 使い方: python kioxia_eval.py <開始日 YYYY-MM-DD> <出力フォルダ>
+  設定日より前の検証結果は history/kioxia.csv（日ごとの損益%のみ）に保存してあり、ledger/history.csv でつなげて出す。
   出力: <出力フォルダ>/kioxia_orb と kioxia_pm の下の ledger/equity.csv, trades.csv（ダッシュボード共通形式）
 環境変数: JQUANTS_API_KEY（必須）
 """
@@ -26,6 +27,7 @@ import pandas as pd
 CODE, NAME = "285A", "キオクシアHD"
 WEIGHT = 1.0            # 口座に対する建玉の比率
 RULES = {"kioxia_orb": "ORB15", "kioxia_pm": "後場"}   # ダッシュボードID → ルール名
+HISTORY = Path(__file__).resolve().parent / "history" / "kioxia.csv"   # 設定日より前の検証結果
 COST = 0.001            # 往復の売買コスト
 LAST_ENTRY = 15 * 60 + 25   # これ以降は新規に建てない（引けの板寄せを除く）
 
@@ -34,14 +36,15 @@ def minutes(t: str) -> int:
     return int(t[:2]) * 60 + int(t[3:5])
 
 
-def breakout(bars: list[tuple], hi: float, lo: float) -> dict | None:
-    """bars = [(分, 始, 高, 安, 終)]。先に抜けた方向に1回だけ建て、損切りか大引けで決済する。"""
+def breakout(bars: list[tuple], hi: float, lo: float, long_only: bool = False) -> dict | None:
+    """bars = [(分, 始, 高, 安, 終)]。先に抜けた方向に1回だけ建て、損切りか大引けで決済する。
+    long_only=True なら下抜けは無視し、上抜けの買いだけを行う。"""
     side = entry = None
     for m, o, h, l, _ in bars:
         if side is None:
             if m >= LAST_ENTRY:
                 return None
-            up, down = h > hi, l < lo
+            up, down = h > hi, l < lo and not long_only
             if not (up or down):
                 continue
             if up and down:             # 1本で両側を抜けた → 始値に近い側から抜けたとみなす
@@ -63,7 +66,7 @@ def result(side: int, entry: float, exit_: float, reason: str) -> dict:
             "ret": side * (exit_ / entry - 1) - COST}
 
 
-def day_trades(g: pd.DataFrame) -> list[tuple[str, dict]]:
+def day_trades(g: pd.DataFrame, long_only: bool = False) -> list[tuple[str, dict]]:
     """1日分の1分足から、(ルール名, 結果) を返す。"""
     g = g.sort_values("Time")
     bars = [(minutes(t), o, h, l, c) for t, o, h, l, c in zip(g["Time"], g["O"], g["H"], g["L"], g["C"])]
@@ -75,7 +78,7 @@ def day_trades(g: pd.DataFrame) -> list[tuple[str, dict]]:
                              [b for b in bars if b[0] >= first + 15]),
                             ("後場", am, pm)):
         if box and rest:
-            t = breakout(rest, max(b[2] for b in box), min(b[3] for b in box))
+            t = breakout(rest, max(b[2] for b in box), min(b[3] for b in box), long_only)
             if t:
                 out.append((name, t))
     return out
@@ -101,6 +104,30 @@ def simulate(df: pd.DataFrame, start: str, rule: str) -> tuple[list[dict], list[
     return curve, trades
 
 
+def daily_returns(df: pd.DataFrame) -> list[dict]:
+    """日ごとの損益(%)。売買がない日は空欄。both=上下両方、long=上抜けの買いだけ。"""
+    df = df.dropna(subset=["O", "H", "L", "C"]).copy()
+    df["Day"] = pd.to_datetime(df["Date"]).dt.strftime("%Y-%m-%d")
+    rows = []
+    for day, g in df.groupby("Day"):
+        if g["Time"].max() < "15:30":
+            continue
+        row = {"date": day}
+        for key, long_only in (("both", False), ("long", True)):
+            res = dict(day_trades(g, long_only))
+            for sid, rule in RULES.items():
+                row[f"{sid}_{key}"] = round(res[rule]["ret"] * 100, 4) if rule in res else ""
+        rows.append(row)
+    return rows
+
+
+def merged_history(df: pd.DataFrame, start: str) -> list[dict]:
+    """設定日より前は保存済みの検証結果(history/kioxia.csv)、設定日以降は今回の計算をつなぐ。"""
+    with open(HISTORY, encoding="utf-8") as f:
+        past = [r for r in csv.DictReader(f) if r["date"] < start]
+    return past + [r for r in daily_returns(df) if r["date"] >= start]
+
+
 def write_csv(path: Path, rows: list[dict], cols: list[str]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", newline="", encoding="utf-8") as f:
@@ -119,7 +146,11 @@ def main() -> None:
     frm = (date.fromisoformat(start) - timedelta(days=10)).strftime("%Y%m%d")
     df = jq.ClientV2(api_key=key).get_eq_bars_minute(
         code=CODE + "0", from_yyyymmdd=frm, to_yyyymmdd=date.today().strftime("%Y%m%d"))
+    hist = merged_history(df, start)
     for sid, rule in RULES.items():
+        write_csv(out / sid / "ledger" / "history.csv",
+                  [{"date": r["date"], "both": r[f"{sid}_both"], "long": r[f"{sid}_long"]} for r in hist],
+                  ["date", "both", "long"])
         curve, trades = simulate(df, start, rule)
         if not curve or curve[-1]["date"] < start:
             sys.exit("1分足が1日分も取れませんでした")

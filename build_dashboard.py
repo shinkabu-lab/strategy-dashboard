@@ -159,9 +159,20 @@ def ledger_series(src: Path, start: str) -> dict:
     for t in all_t:
         t["pl_pct"] = float(t["pl_pct"])
         t["contrib_pct"] = float(t["contrib_pct"])
-    return {"curve": curve,
+    return {"curve": curve, "history": read_history(src / "ledger" / "history.csv"),
             "trades": [t for t in all_t if t["exit_date"]],
             "open": [t for t in all_t if not t["exit_date"]]}
+
+
+def read_history(path: Path) -> list[dict]:
+    """過去の検証も含む日ごとの損益(%)。ファイルがない戦略は空。"""
+    import csv
+
+    if not path.exists():
+        return []
+    with open(path, encoding="utf-8") as f:
+        return [{"date": r["date"], "both": float(r["both"]) if r["both"] else None,
+                 "long": float(r["long"]) if r["long"] else None} for r in csv.DictReader(f)]
 
 
 ADAPTERS = {"elite_reports": elite_series, "ledger": ledger_series}
@@ -197,7 +208,13 @@ def topix_on(closes: dict[str, float], start: str, dates: list[str]) -> list[dic
 
 
 # ---------------------------------------------------------------- まとめ
-def summarize(s: dict, series: dict, tpx: list[dict]) -> dict:
+def with_topix(hist: list[dict], closes: dict[str, float]) -> list[dict]:
+    """過去の検証に TOPIX を添える（生の値は出さず、初日=100 に直す）。"""
+    base = next((closes[h["date"]] for h in hist if h["date"] in closes), None)
+    return [{**h, "topix": round(closes[h["date"]] / base * 100, 3) if h["date"] in closes else None} for h in hist]
+
+
+def summarize(s: dict, series: dict, tpx: list[dict], closes: dict[str, float]) -> dict:
     curve = series["curve"]
     trades = series["trades"]
     ret = round(curve[-1]["value"] - 100, 2) if curve else None
@@ -214,6 +231,7 @@ def summarize(s: dict, series: dict, tpx: list[dict]) -> dict:
         "win_rate": round(wins / len(trades) * 100, 1) if trades else None,
         "avg_trade_pct": round(sum(t["pl_pct"] for t in trades) / len(trades), 2) if trades else None,
         "n_open": len(series["open"]),
+        "history": with_topix(series.get("history", []), closes),
         "curve": curve,
         "topix": tpx,
         "trades": sorted(trades, key=lambda t: t["exit_date"], reverse=True),
@@ -224,6 +242,10 @@ def summarize(s: dict, series: dict, tpx: list[dict]) -> dict:
 def main() -> None:
     strategies = load_strategies()
     starts = [s["start_date"] for s in strategies if s.get("start_date")]
+    for s in strategies:      # 過去の検証がある戦略は、その初日から TOPIX を取る
+        h = read_history(SOURCES / s["id"] / "ledger" / "history.csv")
+        if h:
+            starts.append(h[0]["date"])
     closes = topix_closes(min(starts)) if starts else {}
 
     out = []
@@ -242,7 +264,7 @@ def main() -> None:
                         "status": "pending"})
             continue
         tpx = topix_on(closes, s["start_date"], [p["date"] for p in series["curve"]])
-        out.append(summarize(s, series, tpx))
+        out.append(summarize(s, series, tpx, closes))
 
     data = {"generated_jst": datetime.now(JST).strftime("%Y-%m-%d %H:%M"), "strategies": out}
     DOCS.mkdir(exist_ok=True)
