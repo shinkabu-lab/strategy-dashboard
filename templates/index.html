@@ -67,7 +67,7 @@ td.num, th.num { text-align: right; }
   <div class="grid" id="cards"></div>
   <div id="details"></div>
   <p class="note">
-    ・各戦略のルールを毎日自動で動かした<b>仮想売買（フォワードテスト）</b>の結果です。設定日=100%。キオクシアの2戦略だけは、グラフに設定日より前の過去の検証も載せています。<br>
+    ・各戦略のルールを毎日自動で動かした<b>仮想売買（フォワードテスト）</b>の結果です。設定日=100%。キオクシアの3戦略だけは、グラフに設定日より前の過去の検証も載せています。<br>
     ・資金配分は戦略ルールどおり（各カードの注記を参照）。約定は寄り値・終値の理論値で、手数料・スリッページは含みません（キオクシアは往復0.1%を控除）。<br>
     ・TOPIXは設定日前営業日の終値=100として比較。表示は%のみです。投資助言ではありません。
   </p>
@@ -91,7 +91,7 @@ for (const s of DATA.strategies) {
       <div class="pending">準備中（記録の取得を設定中）</div>`;
   } else {
     c.innerHTML = `<h2>${esc(s.name)}</h2>
-      <p class="desc">設定日 ${esc(s.start_date)} ／ ${esc(s.as_of)} 時点${s.rule_note ? `<br>${esc(s.rule_note)}` : ""}</p>
+      <p class="desc">設定日 ${esc(s.start_date)} ／ ${s.as_of ? esc(s.as_of) + " 時点" : "記録開始前（下のグラフは過去の検証）"}${s.rule_note ? `<br>${esc(s.rule_note)}` : ""}</p>
       <div class="hero ${cls(s.return_pct)}">${pct(s.return_pct, 2)}<small>設定日から</small></div>
       <div class="kpis">
         <div class="kpi"><div class="k">TOPIX比</div><div class="v ${cls(s.excess_pct)}">${pct(s.excess_pct)}</div></div>
@@ -122,7 +122,8 @@ function renderDetail(s) {
 function renderHistory(s) {
   const last = s.history[s.history.length - 1].date;
   const half = new Date(last + "T00:00:00Z"); half.setUTCDate(1); half.setUTCMonth(half.getUTCMonth() - 5);
-  const ranges = [["設定日から", s.start_date], ["直近6か月", half.toISOString().slice(0, 10)], ["2025年1月から", "2025-01-01"]];
+  const ranges = [["設定日から", s.start_date], ["直近6か月", half.toISOString().slice(0, 10)], ["2025年1月から", "2025-01-01"]]
+    .filter(q => q[1] <= last);   // 設定日がまだ来ていない戦略は「設定日から」を出さない
   const sec = document.createElement("section");
   sec.className = "detail";
   sec.innerHTML = `<h3>${esc(s.name)}：資産推移（期間の直前=100）</h3>
@@ -141,7 +142,7 @@ function renderHistory(s) {
     $(".months", sec).innerHTML = monthTable(v.rows);
   };
   sec.querySelectorAll(".rng").forEach(b => b.addEventListener("click", () => show(+b.dataset.i)));
-  show(1);
+  show(ranges.length - 2);   // 直近6か月
 }
 
 function slice(h, from) {
